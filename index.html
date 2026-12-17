@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Dossiê Técnico de TI — TCE-GO: Remuneração, Funções e Estilo de Vida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e7f0f3;
+      --tertiary: #785008;
+      --warning-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e8f3ee;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .num {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Dossier bars & badges */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-secondary {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Navigation strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Grids & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.15rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .figure-value-hero {
+      font-size: clamp(2.1rem, 1.6rem + 1.5vw, 2.75rem);
+      color: var(--secondary);
+    }
+    .figure-delta {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Controls & Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    select, input[type="number"] {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      width: 100%;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    select:focus, input[type="number"]:focus {
+      border-color: var(--secondary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* Checkboxes */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item-text {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      width: 100%;
+      font-size: 0.9rem;
+    }
+    .check-pts {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+    thead th.right, tbody td.right {
+      text-align: right;
+    }
+    tbody td {
+      padding: 0.65rem var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:hover {
+      background: var(--background);
+    }
+    tbody tr.row-total td {
+      border-top: var(--section-rule);
+      border-bottom: none;
+      font-weight: 700;
+      background: var(--surface-container);
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+    tbody tr.row-subtotal td {
+      border-top: 1px solid var(--outline);
+      font-weight: 600;
+      background: var(--background);
+    }
+    .val-pos { color: var(--positive); font-weight: 600; }
+    .val-neg { color: var(--error); font-weight: 600; }
+
+    /* Composition stacked bar */
+    .stack-bar {
+      display: flex;
+      height: 14px;
+      width: 100%;
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      background: var(--surface-container-high);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .stack-seg-1 { background: var(--data-1); }
+    .stack-seg-2 { background: var(--data-2); }
+    .stack-seg-3 { background: var(--data-3); }
+    .stack-seg-4 { background: var(--data-4); }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--badge-radius);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      margin-top: var(--space-md);
+    }
+
+    /* Timeline & Lists */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .timeline-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .bullet-list {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.94rem;
+    }
+    .bullet-list li::marker {
+      color: var(--secondary);
+    }
+
+    /* Collapsible details */
+    details.methodology {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.methodology summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    details.methodology .details-body {
+      padding-top: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Budget row */
+    .budget-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 115px;
+      gap: var(--space-sm);
+      align-items: end;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .budget-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .budget-slider-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for internal cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .budget-item { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile layout */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-grid, .split-grid-wide {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .chart-box {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- CAPA / DOSSIER HEADER -->
+    <header class="reveal visible">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIÊ FINANCEIRO &amp; CARREIRA</span>
+          <span class="dossier-meta">TCE-GO · CARGO B02 · TÉCNICO DE CONTROLE EXTERNO — TI</span>
+        </div>
+        <span class="dossier-meta">TABELAS 2025/2026 · GOIÂNIA (GO)</span>
+      </div>
+
+      <h1 class="title">Quanto ganha e como vive o Técnico de TI do TCE-GO</h1>
+      <p class="standfirst">
+        Mapeamento completo do contracheque inicial e sua evolução até o 5º ano: vencimento básico,
+        gratificações de TI e desempenho, auxílios livres de IR, funções de confiança (30h vs. 40h),
+        rotina na Diretoria de Tecnologia da Informação e orçamento mensal no Setor Jaó.
+      </p>
+
+      <nav class="toc-nav" aria-label="Navegação por seções">
+        <a class="toc-link" href="#simulador"><i data-lucide="calculator" style="width:15px;height:15px;"></i> 01. Simulador Salarial</a>
+        <a class="toc-link" href="#desempenho"><i data-lucide="award" style="width:15px;height:15px;"></i> 02. Meta 900 Pontos</a>
+        <a class="toc-link" href="#funcoes"><i data-lucide="layers" style="width:15px;height:15px;"></i> 03. FCs e 30h vs. 40h</a>
+        <a class="toc-link" href="#atuacao"><i data-lucide="cpu" style="width:15px;height:15px;"></i> 04. Trabalho na DTI</a>
+        <a class="toc-link" href="#estilo-vida"><i data-lucide="home" style="width:15px;height:15px;"></i> 05. Vida em Goiânia</a>
+      </nav>
+
+      <!-- 4 HEADLINE KPIs -->
+      <div class="kpi-grid">
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label">Posse com GEACE (30h/sem)</div>
+          <div class="figure-value num">R$ 14.934,99</div>
+          <div class="figure-delta">Líquido mensal presencial · R$ 12.784,96 antes da 1ª avaliação</div>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label">Ano 2 + Pós 7% + FC-3 (40h/sem)</div>
+          <div class="figure-value num">R$ 21.057,02</div>
+          <div class="figure-delta">Supera o Auditor puro até o 5º ano · Média anual R$ 23.295 c/ 13º</div>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label">Auxílios Indenizatórios</div>
+          <div class="figure-value num">R$ 4.151,78</div>
+          <div class="figure-delta">Alimentação + Transporte + Saúde · 100% livres de IR e previdência</div>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label">Sobra Mensal no Setor Jaó</div>
+          <div class="figure-value num">R$ 5.435,00</div>
+          <div class="figure-delta">36,4% da renda inicial livre para investir (custo de R$ 9.500/mês)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEÇÃO 01: ANATOMIA DO CONTRACHEQUE E SIMULADOR -->
+    <section id="simulador" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · CONTRACHEQUE</span>
+          <span class="dossier-meta">LEI Nº 15.122/2005 (ATUAL. LEIS Nº 23.237 E Nº 23.500/2025)</span>
+        </div>
+        <span class="tag">SIMULADOR INTERATIVO</span>
+      </div>
+
+      <h2 class="section-title">O vencimento de R$ 11.862 dobra no líquido ao somar GEACE, titulação e FC</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        A estrutura remuneratória do Técnico de Controle Externo de TI separa <strong>parcelas tributáveis</strong>
+        (vencimento básico padrão A-1, GEACE exclusiva das áreas-fim e da DTI, Gratificação de Desempenho após o
+        1º ciclo, incentivo por titulação e função de confiança) de <strong>auxílios indenizatórios</strong> indexados
+        ao vencimento inicial do Auditor A-1 (R$ 14.827,75), pagos em pecúnia sem desconto de Imposto de Renda ou GOIASPREV.
+      </p>
+
+      <!-- PRESETS -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="figure-label" style="margin-bottom: var(--space-sm);">Cenários Prontos para Testar</div>
+        <div class="btn-row" role="group" aria-label="Cenários rápidos de remuneração">
+          <button type="button" class="btn" id="preset-posse-pura" onclick="applySalaryPreset('posse_pura')">Posse Imediata (Sem GEACE)</button>
+          <button type="button" class="btn" id="preset-posse-geace" onclick="applySalaryPreset('posse_geace')">Posse Padrão (Com GEACE)</button>
+          <button type="button" class="btn" id="preset-ano1-pos" onclick="applySalaryPreset('ano1_pos')">Ano 1 + Pós 7%</button>
+          <button type="button" class="btn" id="preset-ano2-fc3" onclick="applySalaryPreset('ano2_fc3')">Ano 2 + Pós + FC-3</button>
+          <button type="button" class="btn" id="preset-ano5-fc3" onclick="applySalaryPreset('ano5_fc3')">Ano 5 + Mestrado + FC-3</button>
+          <button type="button" class="btn" id="preset-30h-doc" onclick="applySalaryPreset('doc_30h')">30h Pura + Doutorado</button>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- CONTROLES DO SIMULADOR -->
+        <div class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-md);">
+            <h3 class="subhead">Parâmetros da Simulação</h3>
+            <button type="button" class="btn" id="btn-reset-salary" onclick="resetSalaryDefaults(this)" style="min-height:36px; font-size:0.78rem;">Restaurar padrão</button>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label class="field-label" for="sel-tempo">Tempo de Carreira (Progressão ~2%/ano)</label>
+              <select id="sel-tempo" onchange="onSalaryInputChange()">
+                <option value="0">Posse — Padrão A-1 (R$ 11.862,19)</option>
+                <option value="1">Ano 1 — Padrão A-2 (R$ 12.099,43)</option>
+                <option value="2">Ano 2 — Padrão A-3 (R$ 12.341,42)</option>
+                <option value="3">Ano 3 — Padrão A-4 (R$ 12.588,25)</option>
+                <option value="5">Ano 5 — 5ª Progr. + 1º Quinquênio 5% (R$ 13.096,82)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sel-gif">Titulação em TI (GIF — não acumulável)</label>
+              <select id="sel-gif" onchange="onSalaryInputChange()">
+                <option value="0">Sem título averbado (0%)</option>
+                <option value="0.05">Graduação em TI (+5%)</option>
+                <option value="0.07">Pós-graduação lato sensu ≥360h (+7%)</option>
+                <option value="0.10">Mestrado (+10%)</option>
+                <option value="0.15">Doutorado (+15%)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sel-fc">Função de Confiança ou Comissão</label>
+              <select id="sel-fc" onchange="onSalaryInputChange()">
+                <option value="none">Nenhuma — Carga horária 30h/sem</option>
+                <option value="fc4">FC-4 · Assessor Técnico IV (+R$ 4.400 aprox. · 40h)</option>
+                <option value="fc3">FC-3 · Assessor Técnico III (+R$ 5.618,27 · 40h)</option>
+                <option value="fc2">FC-2 · Assessor Técnico II (+R$ 7.803,15 · 40h)</option>
+                <option value="fc1">FC-1 · Assessor Técnico I (+R$ 11.236,54 · 40h)</option>
+                <option value="ch1">CH TCE I · Chefe de Serviço (+R$ 11.316,28 · 40h)</option>
+                <option value="ds2">DS TCE II · Diretor / Gerente (+R$ 18.106,05 · 40h)</option>
+                <option value="ds1">DS TCE I · Diretor de TI (+R$ 21.626,67 · 40h)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sel-avaliacao">Avaliação de Desempenho (RN nº 4/2026)</label>
+              <select id="sel-avaliacao" onchange="onSalaryInputChange()">
+                <option value="900_geace">≥ 900 pts (100% GD + GEACE 20% TI)</option>
+                <option value="posse_geace">Posse c/ GEACE antes da 1ª GD (0% GD + GEACE)</option>
+                <option value="posse_sem_geace">Posse inicial s/ GEACE e s/ GD (primeiros meses)</option>
+                <option value="800">800 a 899 pts (85% GD · sem GEACE)</option>
+                <option value="700">700 a 799 pts (70% GD · sem GEACE)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sel-regime">Modalidade de Trabalho (Auxílio-Transporte)</label>
+              <select id="sel-regime" onchange="onSalaryInputChange()">
+                <option value="presencial">100% Presencial (Transporte integral R$ 1.482,78)</option>
+                <option value="hibrido">Híbrido 3×2 — 2 dias remotos (−R$ 593,11 transp.)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sel-prevcom">Previdência Complementar (PREVCOM-BrC)</label>
+              <select id="sel-prevcom" onchange="onSalaryInputChange()">
+                <option value="nao">Cancelada nos 90 dias (0% desconto)</option>
+                <option value="sim">Adesão 8,5% acima do teto (+8,5% match Estado)</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="methodology" style="margin-top: var(--space-lg);">
+            <summary>Regras fiscais e previdenciárias aplicadas no cálculo (2026)</summary>
+            <div class="details-body">
+              <ul class="bullet-list">
+                <li><strong>GOIASPREV (RPPS):</strong> 14,25% limitado ao teto do INSS 2026 (R$ 8.475,55), gerando teto de desconto fixo em <strong>R$ 1.207,77/mês</strong>.</li>
+                <li><strong>PREVCOM-BrC (Opcional):</strong> 8,5% sobre a base permanente que excede R$ 8.475,55, com contrapartida paritária de 8,5% do Estado e dedução da base de IRRF.</li>
+                <li><strong>IRRF (Tabela 2026):</strong> 27,5% sobre <em>(Bruto Tributável − GOIASPREV − PREVCOM)</em> menos parcela a deduzir de <strong>R$ 908,73</strong>.</li>
+                <li><strong>Auxílio-Saúde (R$ 1.186,22):</strong> pago mediante comprovação/ressarcimento de plano de saúde.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- RESULTADO DO CONTRACHEQUE -->
+        <div class="figure-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm);">
+            <div>
+              <div class="figure-label">Salário Líquido Estimado no Bolso</div>
+              <div class="figure-value figure-value-hero num" id="out-liquido">R$ 21.057,02</div>
+            </div>
+            <span class="tag tag-secondary" id="out-jornada-badge">40h/sem · Dedicação Integral</span>
+          </div>
+
+          <!-- STACKED BAR -->
+          <div class="stack-bar" aria-label="Composição visual do rendimento bruto e descontos">
+            <div class="stack-seg-1" id="bar-base" style="width:45%"></div>
+            <div class="stack-seg-2" id="bar-extras" style="width:30%"></div>
+            <div class="stack-seg-3" id="bar-aux" style="width:15%"></div>
+            <div class="stack-seg-4" id="bar-desc" style="width:10%"></div>
+          </div>
+          <div class="legend-row" style="margin-bottom: var(--space-md);">
+            <span><span class="legend-dot" style="background:var(--data-1)"></span>Base + Quinquênio + GIF</span>
+            <span><span class="legend-dot" style="background:var(--data-2)"></span>GEACE + GD + FC</span>
+            <span><span class="legend-dot" style="background:var(--data-3)"></span>Auxílios Isentos</span>
+            <span><span class="legend-dot" style="background:var(--data-4)"></span>Impostos</span>
+          </div>
+
+          <!-- MINI METRICS -->
+          <div class="kpi-grid" style="margin-top:0; margin-bottom: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));">
+            <div style="padding: var(--space-sm); background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <div class="figure-label">Líquido / Hora</div>
+              <div class="subhead num" id="out-valor-hora">R$ 121,02/h</div>
+            </div>
+            <div style="padding: var(--space-sm); background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <div class="figure-label">Média c/ 13º + 1/3</div>
+              <div class="subhead num" id="out-media-anual">R$ 22.847,00</div>
+            </div>
+            <div style="padding: var(--space-sm); background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <div class="figure-label">Reserva PREVCOM</div>
+              <div class="subhead num" id="out-prevcom-reserva">R$ 0,00/mês</div>
+            </div>
+          </div>
+
+          <!-- PAYCHECK TABLE -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rubrica do Contracheque</th>
+                  <th>Regra</th>
+                  <th class="right">Valor Mensal</th>
+                </tr>
+              </thead>
+              <tbody id="paycheck-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 02: FÓRMULA DOS 1.000 PONTOS -->
+    <section id="desempenho" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · AVALIAÇÃO DE DESEMPENHO</span>
+          <span class="dossier-meta">RN Nº 4/2016 E RN Nº 4/2026 · TETO 1.000 PONTOS</span>
+        </div>
+        <span class="tag tag-positive" id="eval-status-pill">≥ 900 PTS · 100% GD + GEACE LIBERADOS</span>
+      </div>
+
+      <h2 class="section-title">Você não precisa de 1.000 pontos: 900 já destravam 100% da GD e a GEACE</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        A nota anual resulta da média ponderada <strong>(0,40 × ADC) + (0,60 × ADR)</strong>. Atingindo a faixa de
+        <strong>900 a 1.000 pontos</strong>, você recebe 100% da Gratificação de Desempenho (R$ 1.482,78) e cumpre o
+        requisito para receber a GEACE de 20% (R$ 2.965,55). Abaixo disso, a GD cai para 85% (800–899 pts) ou 70%
+        (700–799 pts).
+      </p>
+
+      <div class="split-grid-wide">
+        <div class="figure-card">
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">Simulador da Pontuação Anual</h3>
+
+          <div style="margin-bottom: var(--space-md);">
+            <div class="figure-label" style="color:var(--secondary); margin-bottom: var(--space-sm);">1. Avaliação por Competências — ADC (Peso 40%)</div>
+            <div class="controls-grid">
+              <div class="field">
+                <label class="field-label" for="sel-adc-chefia">Nota da Chefia Imediata (80% da ADC)</label>
+                <select id="sel-adc-chefia" onchange="updateEvaluation()">
+                  <option value="4">Conceito 4 — Supera expectativas (1.000)</option>
+                  <option value="3.5">Média 3,5 — Entre Atende e Supera (875)</option>
+                  <option value="3">Conceito 3 — Atende expectativas (750)</option>
+                  <option value="2">Conceito 2 — Atende parcialmente (500)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="sel-adc-auto">Autoavaliação (20% da ADC)</label>
+                <select id="sel-adc-auto" onchange="updateEvaluation()">
+                  <option value="4">Conceito 4 — Supera (1.000)</option>
+                  <option value="3">Conceito 3 — Atende (750)</option>
+                  <option value="2">Conceito 2 — Parcial (500)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <div class="figure-label" style="color:var(--secondary); margin-bottom: var(--space-sm);">2. Avaliação por Resultados — ADR (Peso 60%)</div>
+            <div class="controls-grid" style="margin-bottom: var(--space-md);">
+              <div class="field">
+                <label class="field-label" for="rng-metas">Metas da Diretoria de TI: <span id="lbl-metas" class="num">800</span> / 800 pts</label>
+                <input type="range" id="rng-metas" min="400" max="800" step="20" value="800" oninput="updateEvaluation()">
+              </div>
+              <div class="field">
+                <label class="field-label" for="sel-assiduidade">Assiduidade (Inicia em 150 pts)</label>
+                <select id="sel-assiduidade" onchange="updateEvaluation()">
+                  <option value="150">Ponto regular (150 pts integrais)</option>
+                  <option value="140">1 atraso / ocorrência (−10 pts = 140)</option>
+                  <option value="130">1 falta injustificada (−20 pts = 130)</option>
+                  <option value="110">2 faltas injustificadas (−40 pts = 110)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="figure-label" style="margin-bottom: var(--space-xs);">Critério Empenho (teto de 50 pts extras na ADR)</div>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" class="empenho-chk" value="20" checked onchange="updateEvaluation()">
+                <span class="check-item-text">
+                  <span>Participar de comitês/GTs (Segurança, Governança, Contratações TIC)</span>
+                  <span class="check-pts num">+20 pts</span>
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="empenho-chk" value="20" onchange="updateEvaluation()">
+                <span class="check-item-text">
+                  <span>Publicar artigo na Revista Controle Externo do TCE-GO</span>
+                  <span class="check-pts num">+20 pts</span>
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="empenho-chk" value="10" checked onchange="updateEvaluation()">
+                <span class="check-item-text">
+                  <span>Ministrar curso interno pela Escoex ou apresentar trabalho em congresso</span>
+                  <span class="check-pts num">+10 pts</span>
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="empenho-chk" value="10" onchange="updateEvaluation()">
+                <span class="check-item-text">
+                  <span>Quinzena de substituição de chefia designada em Portaria</span>
+                  <span class="check-pts num">+10 pts</span>
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="empenho-chk" value="10" onchange="updateEvaluation()">
+                <span class="check-item-text">
+                  <span>Participar do Coral do TCE-GO (frequência mínima)</span>
+                  <span class="check-pts num">+10 pts</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAINEL DE PONTUAÇÃO RESULTANTE -->
+        <div class="figure-card">
+          <div class="figure-label">Pontuação Final Ponderada</div>
+          <div class="figure-value figure-value-hero num" id="eval-total-score">988,0 pts</div>
+          <div class="figure-delta" id="eval-payout-desc" style="margin-bottom: var(--space-lg);">
+            Faixa máxima (900–1.000): garante 100% da GD (R$ 1.482,78) e habilita a GEACE de TI (R$ 2.965,55).
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top:0; margin-bottom: var(--space-lg);">
+            <div style="padding:var(--space-sm); background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <div class="figure-label">Nota ADC (40%)</div>
+              <div class="subhead num" id="eval-adc-val">1.000</div>
+            </div>
+            <div style="padding:var(--space-sm); background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <div class="figure-label">Nota ADR (60%)</div>
+              <div class="subhead num" id="eval-adr-val">980</div>
+            </div>
+            <div style="padding:var(--space-sm); background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <div class="figure-label">Empenho (máx 50)</div>
+              <div class="subhead num" id="eval-emp-val">30 / 50</div>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <div class="figure-label" style="color:var(--on-surface); margin-bottom: var(--space-xs);">Faixas de Pagamento da GD e GEACE</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Faixa de Nota</th>
+                    <th>GD (10% Aud. A-1)</th>
+                    <th>GEACE TI (20%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num"><strong>900 – 1.000 pts</strong></td>
+                    <td class="val-pos num">100% (R$ 1.482,78)</td>
+                    <td class="val-pos num">R$ 2.965,55</td>
+                  </tr>
+                  <tr>
+                    <td class="num">800 – 899 pts</td>
+                    <td class="num">85% (R$ 1.260,36)</td>
+                    <td class="val-neg">Não habilita</td>
+                  </tr>
+                  <tr>
+                    <td class="num">700 – 799 pts</td>
+                    <td class="num">70% (R$ 1.037,95)</td>
+                    <td class="val-neg">Não habilita</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 03: FUNÇÕES DE CONFIANÇA, 30H VS 40H E EVOLUÇÃO ATÉ O 5º ANO -->
+    <section id="funcoes" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · FUNÇÕES &amp; EVOLUÇÃO</span>
+          <span class="dossier-meta">JORNADA 30H VS. 40H · TÉCNICO + FC-3 VS. AUDITOR PURO</span>
+        </div>
+        <span class="dossier-meta">HORIZONTE DE 5 ANOS</span>
+      </div>
+
+      <h2 class="section-title">A FC-3 é o “ponto doce”: paga R$ 22,4 mil no 5º ano sem o desgaste político da gerência</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Funções de Confiança (FC-4 a FC-1) são exclusivas para servidores efetivos e podem ser assumidas desde o primeiro
+        dia após a posse, sem aguardar o fim do estágio probatório. O preço da escolha é sair da jornada corrida de
+        <strong>30 horas semanais</strong> (6h/dia, zero acionamento fora do expediente) para <strong>40 horas semanais</strong>
+        em dedicação integral. Até o 5º ano, o Técnico com FC-3 supera o Auditor puro no líquido mensal, embora o Auditor
+        mantenha ganho por hora 25% maior.
+      </p>
+
+      <!-- GRÁFICO EVOLUÇÃO 5 ANOS -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <div>
+            <h3 class="subhead">Evolução até o 5º Ano: Técnico de TI vs. Auditor de TI</h3>
+            <p class="prose-muted">Considerando presencial, ≥ 900 pts, Pós 7% nos Anos 2–3 e Mestrado 10% + 1º Quinquênio 5% no Ano 5.</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Modo de visualização do gráfico de evolução">
+            <button type="button" class="btn active" id="btn-chart-monthly" onclick="setEvolutionChartMode('monthly')">Líquido Mensal (R$)</button>
+            <button type="button" class="btn" id="btn-chart-hourly" onclick="setEvolutionChartMode('hourly')">Valor por Hora (R$/h)</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="evolution-chart" aria-label="Gráfico comparativo de evolução salarial até o quinto ano"></canvas>
+        </div>
+      </div>
+
+      <!-- TABELA DE FCs E CARGOS EM COMISSÃO -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">Escada de Funções de Confiança e Cargos em Comissão</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nível</th>
+                <th>Natureza e Perfil</th>
+                <th>Jornada</th>
+                <th>Dificuldade e Prazo Médio</th>
+                <th class="right">Acréscimo Bruto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cargo Puro</strong></td>
+                <td>Execução 100% técnica; zero responsabilidade gerencial ou sobreaviso.</td>
+                <td class="num">30h/sem (6h/dia)</td>
+                <td>Entrada imediata</td>
+                <td class="right num">Base</td>
+              </tr>
+              <tr>
+                <td><strong>FC-4</strong> <span class="tag tag-positive">Acessível</span></td>
+                <td>Assessor Técnico IV · Exclusiva de efetivos; liderança técnica inicial.</td>
+                <td class="num">40h/sem (8h/dia)</td>
+                <td>Baixa a Moderada (6m – 1,5 ano)</td>
+                <td class="right num">+ R$ 4.300 – 4.500</td>
+              </tr>
+              <tr>
+                <td><strong>FC-3</strong> <span class="tag">Ponto Doce</span></td>
+                <td>Assessor Técnico III · ~70% técnico / 30% gestão; ~R$ 4.070 líquidos extras.</td>
+                <td class="num">40h/sem (8h/dia)</td>
+                <td>Baixa a Moderada (6m – 1,5 ano)</td>
+                <td class="right num">+ R$ 5.618,27</td>
+              </tr>
+              <tr>
+                <td><strong>FC-2</strong></td>
+                <td>Assessor Técnico II · Coordenação técnica estratégica e entregas estruturantes.</td>
+                <td class="num">40h/sem (8h/dia)</td>
+                <td>Moderada a Alta (2 – 4 anos)</td>
+                <td class="right num">+ R$ 7.803,15</td>
+              </tr>
+              <tr>
+                <td><strong>FC-1</strong></td>
+                <td>Assessor Técnico I · Assessoria superior diretamente ligada ao Diretor de TI.</td>
+                <td class="num">40h/sem (8h/dia)</td>
+                <td>Moderada a Alta (2 – 4 anos)</td>
+                <td class="right num">+ R$ 11.236,54</td>
+              </tr>
+              <tr>
+                <td><strong>CH TCE I</strong></td>
+                <td>Chefe de Serviço · ≥50% efetivos; gestão de ponto, ADC (80%) e faturas.</td>
+                <td class="num">40h + Sobreaviso</td>
+                <td>Alta (3 – 6+ anos)</td>
+                <td class="right num">+ R$ 11.316,28</td>
+              </tr>
+              <tr>
+                <td><strong>DS TCE II</strong></td>
+                <td>Diretor / Gerente de Área · ~20% técnico / 80% negociação política e prazos.</td>
+                <td class="num">40h + Sobreaviso</td>
+                <td>Alta (3 – 6+ anos)</td>
+                <td class="right num">+ R$ 18.106,05</td>
+              </tr>
+              <tr>
+                <td><strong>DS TCE I</strong></td>
+                <td>Diretor de TI (Cadeira Única) · Indicação direta da Presidência bienal.</td>
+                <td class="num">Dedicação Integral</td>
+                <td>Muito Alta (escolha bienal)</td>
+                <td class="right num">+ R$ 21.626,67</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COMO ENTRAR NA FILA DE INDICAÇÃO -->
+      <div class="card-grid">
+        <div class="figure-card figure-card-compact">
+          <span class="index-num">01</span>
+          <h3 class="subhead" style="margin: var(--space-sm) 0 var(--space-xs);">Visibilidade nos primeiros 6 meses</h3>
+          <p class="prose-muted">Assumir entregas críticas logo na chegada (arquitetura, dados/IA, segurança ou nuvem) em vez de permanecer apenas em sustentação operacional.</p>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <span class="index-num">02</span>
+          <h3 class="subhead" style="margin: var(--space-sm) 0 var(--space-xs);">Comitês e Contratações de TIC</h3>
+          <p class="prose-muted">Voluntariar-se para elaborar ETPs, Termos de Referência e fiscalizar contratos de software/nuvem — frente que poucos recém-empossados disputam.</p>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <span class="index-num">03</span>
+          <h3 class="subhead" style="margin: var(--space-sm) 0 var(--space-xs);">Substituição eventual de chefia</h3>
+          <p class="prose-muted">Cobrir férias e licenças de chefes por Portaria gera remuneração proporcional, +10 pts/quinzena no Empenho e posiciona como sucessor natural.</p>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <span class="index-num">04</span>
+          <h3 class="subhead" style="margin: var(--space-sm) 0 var(--space-xs);">Ciclos bienais da Presidência</h3>
+          <p class="prose-muted">A Presidência do TCE-GO alterna a cada 2 anos, provocando remanejamentos naturais nas gerências e diretorias que abrem novas FCs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 04: ATUAÇÃO NA DIRETORIA DE TI VS AUDITOR -->
+    <section id="atuacao" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · ROTINA &amp; ATRIBUIÇÕES</span>
+          <span class="dossier-meta">DIRETORIA DE TECNOLOGIA DA INFORMAÇÃO (DTI)</span>
+        </div>
+        <span class="dossier-meta">LEI Nº 15.122/2005 · REGIMENTO INTERNO</span>
+      </div>
+
+      <h2 class="section-title">O Técnico constrói a tecnologia do Tribunal; o Auditor fiscaliza a TI do Estado</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        A fronteira entre os cargos não está na complexidade técnica, mas na finalidade institucional. Enquanto o
+        <strong>Auditor de Controle Externo de TI</strong> atua na atividade-fim auditando secretarias, prefeituras e
+        estatais de Goiás, o <strong>Técnico de TI</strong> opera dentro da DTI sustentando sistemas críticos,
+        plataformas de IA e dados que alimentam as próprias auditorias do Tribunal.
+      </p>
+
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">Comparativo Prático de Atribuições</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimensão</th>
+                <th>Técnico de Controle Externo (TI)</th>
+                <th>Auditor de Controle Externo (TI)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lotação principal</strong></td>
+                <td><strong>Diretoria de Tecnologia da Informação (DTI)</strong> — Sistemas, Dados/IA, Infra e Segurança.</td>
+                <td>Secretaria de Controle Externo — Gerência de Fiscalização de TI.</td>
+              </tr>
+              <tr>
+                <td><strong>Foco de atuação</strong></td>
+                <td><strong>TI Interna:</strong> projetar, desenvolver, proteger e sustentar sistemas e nuvem do TCE-GO.</td>
+                <td><strong>Fiscalização Externa:</strong> auditar contratos, sistemas e governança do Governo de Goiás.</td>
+              </tr>
+              <tr>
+                <td><strong>Prerrogativa legal</strong></td>
+                <td>Execução, arquitetura e apoio técnico especializado; não assina relatórios de fiscalização.</td>
+                <td>Poder de fiscalização; assina relatórios de auditoria e matrizes de responsabilização.</td>
+              </tr>
+              <tr>
+                <td><strong>Contato externo</strong></td>
+                <td>Mínimo ou indireto (integrações técnicas de bases de dados entre órgãos).</td>
+                <td>Frequente (requisições, inspeções <em>in loco</em> e entrevistas com gestores estaduais).</td>
+              </tr>
+              <tr>
+                <td><strong>Entregas típicas</strong></td>
+                <td>Software em produção, pipelines ETL/RAG, segurança/SIEM e ETPs/TRs internos.</td>
+                <td>Relatórios técnicos, análise de editais de TIC do Estado e propostas de multa/cautelar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label" style="color:var(--secondary);">Frente 01 · DTI</div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Engenharia de Software e Produtos</h3>
+          <p class="prose-muted">Evolução dos sistemas finalísticos do Tribunal: processo eletrônico de contas, portais de transparência, atos de pessoal e plataformas web internas.</p>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label" style="color:var(--secondary);">Frente 02 · DTI</div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Dados, IA e Auditoria Contínua</h3>
+          <p class="prose-muted">Squads multidisciplinares com Auditores construindo pipelines ETL, data warehouses e modelos de IA/RAG que cruzam folha, licitações e notas fiscais.</p>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label" style="color:var(--secondary);">Frente 03 · DTI</div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Infraestrutura, Cloud e Segurança</h3>
+          <p class="prose-muted">Administração de servidores, redes, bancos PostgreSQL/Oracle, ambientes em nuvem, SIEM e aplicação da Política de Segurança da Informação (RA nº 17/2024).</p>
+        </div>
+        <div class="figure-card figure-card-compact">
+          <div class="figure-label" style="color:var(--secondary);">Frente 04 · DTI</div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Contratações e Fiscalização de TIC</h3>
+          <p class="prose-muted">Elaboração de ETPs e Termos de Referência (Lei nº 14.133/2021) e ateste técnico de contratos de desenvolvimento, outsourcing e links adquiridos pelo TCE-GO.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 05: ESTILO DE VIDA, HÍBRIDO, ESCOEX E ORÇAMENTO EM GOIÂNIA -->
+    <section id="estilo-vida" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · ESTILO DE VIDA &amp; GOIÂNIA</span>
+          <span class="dossier-meta">REGIME HÍBRIDO · ESCOEX · SETOR JAÓ &amp; ENTORNO</span>
+        </div>
+        <span class="dossier-meta">PLANEJAMENTO FINANCEIRO</span>
+      </div>
+
+      <h2 class="section-title">Regime híbrido, certificações custeadas e sobra de até 36,4% morando perto do Jaó</h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Além do salário líquido, o pacote de qualidade de vida na DTI combina progressão para trabalho híbrido,
+        capacitação paga pela Escola Superior de Controle Externo (Escoex) e um custo de vida em Goiânia onde os
+        <strong>R$ 4.151,78 de auxílios</strong> cobrem quase integralmente alimentação, deslocamento e plano de saúde.
+      </p>
+
+      <!-- TIMELINE HÍBRIDO -->
+      <div class="timeline" style="margin-bottom: var(--space-lg);">
+        <div class="timeline-step">
+          <div class="figure-label">Meses 1 a 6–12 · Onboarding</div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">100% Presencial na Sede</h3>
+          <p class="prose-muted">Integração técnica nos sistemas legados e squads da DTI em Goiânia, com acompanhamento inicial das avaliações do probatório e recebimento integral do Auxílio-Transporte.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="figure-label">Até o 3º Ano · Estágio Probatório</div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Híbrido 3×2 (2 Dias Remotos)</h3>
+          <p class="prose-muted">Com entregas medidas no Jira/Azure DevOps, metas de produtividade 10% a 20% maiores, notebook institucional com VPN e desconto proporcional de ~R$ 593/mês no Auxílio-Transporte.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="figure-label">Após 3 Anos · Servidor Estável</div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Flexibilidade Ampliada e Mestrado</h3>
+          <p class="prose-muted">Prioridade nas escalas (2–3 dias remotos), elegibilidade a editais de teletrabalho integral (inclusive com FC) e direito a pedir afastamento parcial (25%–50%) para Mestrado ou Doutorado sem corte salarial.</p>
+        </div>
+      </div>
+
+      <!-- ESCOEX BENEFÍCIOS -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">Pacote de Capacitação e Carreira via Escoex (PDDC)</h3>
+        <div class="card-grid" style="gap: var(--space-md);">
+          <div>
+            <div class="figure-label" style="color:var(--secondary);">Pós-Graduação e Bolsas</div>
+            <p class="prose-muted">Turmas fechadas gratuitas com UFG/PUC-GO (RA nº 19/2025) ou bolsa com ressarcimento parcial (RN nº 9/2012), elevando depois a GIF permanente (+7% a +15%).</p>
+          </div>
+          <div>
+            <div class="figure-label" style="color:var(--secondary);">Certificações e Vouchers de TI</div>
+            <p class="prose-muted">Treinamentos e vouchers de exame (AWS, Azure, ISO 27001, CISSP, CISM, PMP, ITIL, COBIT) aprovados no plano anual da DTI via processo prévio no SEI.</p>
+          </div>
+          <div>
+            <div class="figure-label" style="color:var(--secondary);">Congressos e Licença Capacitação</div>
+            <p class="prose-muted">Inscrição, passagens e diárias antecipadas (apresentar artigo ainda soma +10 pts no Empenho), além de 3 meses de licença remunerada a cada 5 anos (RA nº 13/2025).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR DE ORÇAMENTO EM GOIÂNIA + CAIXA AGO-DEZ -->
+      <div class="split-grid">
+        <div class="figure-card card-wrapper">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <h3 class="subhead">Orçamento Mensal em Goiânia</h3>
+              <p class="prose-muted">Região do Setor Jaó, Santa Genoveva, Negrão de Lima e Leste Vila Nova.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-budget-confort" onclick="applyBudgetPreset('confort')">Confortável (R$ 9.500)</button>
+              <button type="button" class="btn" id="btn-budget-enxuto" onclick="applyBudgetPreset('enxuto')">Enxuto (R$ 7.200)</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+            <div class="budget-item">
+              <div class="budget-slider-col">
+                <label class="field-label" for="sld-moradia">Moradia e Contas (Aluguel 2Q, cond., energia, fibra)</label>
+                <input type="range" id="sld-moradia" min="2000" max="6500" step="50" value="3650" oninput="syncBudgetFromSlider('moradia', this.value)">
+              </div>
+              <div class="field">
+                <label class="field-label" for="num-moradia">R$/mês</label>
+                <input type="number" id="num-moradia" min="0" max="15000" step="50" value="3650" oninput="syncBudgetFromNumber('moradia', this.value)">
+              </div>
+            </div>
+
+            <div class="budget-item">
+              <div class="budget-slider-col">
+                <label class="field-label" for="sld-alim">Alimentação (Supermercado + delivery; R$ 1.483 cobertos)</label>
+                <input type="range" id="sld-alim" min="600" max="3500" step="50" value="2100" oninput="syncBudgetFromSlider('alim', this.value)">
+              </div>
+              <div class="field">
+                <label class="field-label" for="num-alim">R$/mês</label>
+                <input type="number" id="num-alim" min="0" max="10000" step="50" value="2100" oninput="syncBudgetFromNumber('alim', this.value)">
+              </div>
+            </div>
+
+            <div class="budget-item">
+              <div class="budget-slider-col">
+                <label class="field-label" for="sld-saude">Saúde e Bem-estar (Plano ressarcido + academia/farmácia)</label>
+                <input type="range" id="sld-saude" min="400" max="2500" step="50" value="1150" oninput="syncBudgetFromSlider('saude', this.value)">
+              </div>
+              <div class="field">
+                <label class="field-label" for="num-saude">R$/mês</label>
+                <input type="number" id="num-saude" min="0" max="10000" step="50" value="1150" oninput="syncBudgetFromNumber('saude', this.value)">
+              </div>
+            </div>
+
+            <div class="budget-item">
+              <div class="budget-slider-col">
+                <label class="field-label" for="sld-transp">Transporte (Combustível/app, seguro, IPVA e manutenção)</label>
+                <input type="range" id="sld-transp" min="200" max="2500" step="50" value="1150" oninput="syncBudgetFromSlider('transp', this.value)">
+              </div>
+              <div class="field">
+                <label class="field-label" for="num-transp">R$/mês</label>
+                <input type="number" id="num-transp" min="0" max="10000" step="50" value="1150" oninput="syncBudgetFromNumber('transp', this.value)">
+              </div>
+            </div>
+
+            <div class="budget-item">
+              <div class="budget-slider-col">
+                <label class="field-label" for="sld-lazer">Lazer, Restaurantes e Despesas Pessoais</label>
+                <input type="range" id="sld-lazer" min="200" max="3500" step="50" value="1450" oninput="syncBudgetFromSlider('lazer', this.value)">
+              </div>
+              <div class="field">
+                <label class="field-label" for="num-lazer">R$/mês</label>
+                <input type="number" id="num-lazer" min="0" max="10000" step="50" value="1450" oninput="syncBudgetFromNumber('lazer', this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTADO ORÇAMENTO + CAIXA AGO-DEZ -->
+        <div class="figure-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <div class="figure-label">Sobra Livre sobre o Salário Simulado</div>
+              <div class="figure-value figure-value-hero num" id="out-sobra-mensal">R$ 11.557,02</div>
+              <div class="figure-delta" id="out-sobra-pct">54,9% da sua renda líquida atual disponível para investir</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="figure-label">Custo Mensal Total</div>
+              <div class="figure-value num" id="out-despesa-total">R$ 9.500,00</div>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-bottom: var(--space-lg);">
+            <div class="figure-label" style="color:var(--on-surface); margin-bottom: var(--space-xs);">Projeção de Caixa de Posse (Agosto a Dezembro · 5 Meses + 13º Proporcional)</div>
+            <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+              Considerando posse inicial (Padrão A-1) e o seu custo de vida mensal ajustado ao lado (<span id="lbl-custo-5m" class="num">R$ 47.500,00</span> em 5 meses):
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cenário de Entrada (Ago–Dez)</th>
+                    <th class="right">Recebido (c/ 13º)</th>
+                    <th class="right">Saldo em 31/12</th>
+                  </tr>
+                </thead>
+                <tbody id="cashflow-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="prose-muted">
+            <strong>Atenção à transição de mudança:</strong> se o exercício ocorrer após o corte da folha (por volta do dia 15), o primeiro pagamento cai acumulado no fim do mês seguinte; some também eventual caução de aluguel (ex.: 2 meses ≈ R$ 7.300–8.000) na reserva inicial.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONTES E NOTA METODOLÓGICA -->
+    <footer class="aside-box reveal">
+      <div class="figure-label" style="color:var(--on-surface); margin-bottom: var(--space-xs);">Fontes e Base Normativa</div>
+      <p class="prose-muted">
+        Dados compilados a partir da Lei Estadual nº 15.122/2005 (atualizada pelas Leis nº 23.237/2025 e nº 23.500/2025),
+        Edital TCE-GO 2026 (Cargo B02 — Técnico de Controle Externo: Tecnologia da Informação), Resoluções Normativas
+        nº 4/2016, nº 4/2026 e nº 9/2012, Resoluções Administrativas nº 1/2021, nº 17/2024, nº 13/2025, nº 16/2025 e
+        nº 19/2025, Estatuto dos Servidores de Goiás (Lei Estadual nº 20.756/2020) e tabelas de GOIASPREV e IRRF vigentes em 2026.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DATA_CONFIG = {
+      auditorA1: 14827.75,
+      tetoInss2026: 8475.55,
+      irrfAliquota: 0.275,
+      irrfDeducao: 908.73,
+      goiasprevAliquota: 0.1425,
+      goiasprevTetoDesc: 1207.77,
+      prevcomAliquota: 0.085,
+      auxAlimentacao: 1482.78,
+      auxTransportePresencial: 1482.78,
+      auxTransporteHibridoDesc: 593.11,
+      auxSaude: 1186.22,
+      fcValues: {
+        none: { label: `Nenhuma (30h)`, valor: 0, horas: 30, tipo: `30h/sem · Qualidade de Vida` },
+        fc4: { label: `FC-4 Assessor IV`, valor: 4400.00, horas: 40, tipo: `40h/sem · Dedicação Integral` },
+        fc3: { label: `FC-3 Assessor III`, valor: 5618.27, horas: 40, tipo: `40h/sem · Dedicação Integral` },
+        fc2: { label: `FC-2 Assessor II`, valor: 7803.15, horas: 40, tipo: `40h/sem · Dedicação Integral` },
+        fc1: { label: `FC-1 Assessor I`, valor: 11236.54, horas: 40, tipo: `40h/sem · Dedicação Integral` },
+        ch1: { label: `CH TCE I Chefe`, valor: 11316.28, horas: 40, tipo: `40h/sem + Sobreaviso Informal` },
+        ds2: { label: `DS TCE II Gerente`, valor: 18106.05, horas: 40, tipo: `40h/sem + Sobreaviso Informal` },
+        ds1: { label: `DS TCE I Diretor`, valor: 21626.67, horas: 40, tipo: `Dedicação Integral · Diretoria` }
+      },
+      vencimentosPorAno: {
+        0: { padrao: `A-1`, valor: 11862.19, quinquenioPct: 0 },
+        1: { padrao: `A-2`, valor: 12099.43, quinquenioPct: 0 },
+        2: { padrao: `A-3`, valor: 12341.42, quinquenioPct: 0 },
+        3: { padrao: `A-4`, valor: 12588.25, quinquenioPct: 0 },
+        5: { padrao: `5ª Progressão`, valor: 13096.82, quinquenioPct: 0.05 }
+      }
+    };
+
+    const APP_DEFAULTS = {
+      tempo: `2`,
+      gif: `0.07`,
+      fc: `fc3`,
+      avaliacao: `900_geace`,
+      regime: `presencial`,
+      prevcom: `nao`,
+      activePreset: `ano2_fc3`,
+      adcChefia: `4`,
+      adcAuto: `4`,
+      metas: 800,
+      assiduidade: `150`,
+      empenhoIndices: [0, 2],
+      chartMode: `monthly`,
+      budget: {
+        moradia: 3650,
+        alim: 2100,
+        saude: 1150,
+        transp: 1150,
+        lazer: 1450
+      }
+    };
+
+    let currentState = JSON.parse(JSON.stringify(APP_DEFAULTS));
+    let lastComputedLiquido = 21057.02;
+    let evolutionChartInstance = null;
+
+    function formatBRL(val) {
+      const sign = val < 0 ? `- ` : ``;
+      const absVal = Math.abs(val);
+      return sign + `R$ ` + absVal.toLocaleString(`pt-BR`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computePaycheck(params) {
+      const tempoCfg = DATA_CONFIG.vencimentosPorAno[Number(params.tempo)] || DATA_CONFIG.vencimentosPorAno[0];
+      const vencimento = tempoCfg.valor;
+      const quinquenio = +(vencimento * tempoCfg.quinquenioPct).toFixed(2);
+      const gifPct = Number(params.gif) || 0;
+      const gif = +(vencimento * gifPct).toFixed(2);
+
+      let geace = 0;
+      let gd = 0;
+      const gdBase = +(DATA_CONFIG.auditorA1 * 0.10).toFixed(2); // R$ 1.482,78
+      const geaceBase = +(DATA_CONFIG.auditorA1 * 0.20).toFixed(2); // R$ 2.965,55
+
+      if (params.avaliacao === `900_geace`) {
+        geace = geaceBase;
+        gd = gdBase;
+      } else if (params.avaliacao === `posse_geace`) {
+        geace = geaceBase;
+        gd = 0;
+      } else if (params.avaliacao === `posse_sem_geace`) {
+        geace = 0;
+        gd = 0;
+      } else if (params.avaliacao === `800`) {
+        geace = 0;
+        gd = +(gdBase * 0.85).toFixed(2);
+      } else if (params.avaliacao === `700`) {
+        geace = 0;
+        gd = +(gdBase * 0.70).toFixed(2);
+      }
+
+      const fcCfg = DATA_CONFIG.fcValues[params.fc] || DATA_CONFIG.fcValues.none;
+      const fcValor = fcCfg.valor;
+
+      const brutoTributavel = +(vencimento + quinquenio + gif + geace + gd + fcValor).toFixed(2);
+      const goiasprev = DATA_CONFIG.goiasprevTetoDesc;
+
+      const basePermanente = vencimento + quinquenio + gif;
+      const prevcom = params.prevcom === `sim` && basePermanente > DATA_CONFIG.tetoInss2026
+        ? +((basePermanente - DATA_CONFIG.tetoInss2026) * DATA_CONFIG.prevcomAliquota).toFixed(2)
+        : 0;
+
+      const baseIrrf = Math.max(0, brutoTributavel - goiasprev - prevcom);
+      const irrf = Math.max(0, +(baseIrrf * DATA_CONFIG.irrfAliquota - DATA_CONFIG.irrfDeducao).toFixed(2));
+
+      const auxAlim = DATA_CONFIG.auxAlimentacao;
+      const auxTransp = params.regime === `hibrido`
+        ? +(DATA_CONFIG.auxTransportePresencial - DATA_CONFIG.auxTransporteHibridoDesc).toFixed(2)
+        : DATA_CONFIG.auxTransportePresencial;
+      const auxSaude = DATA_CONFIG.auxSaude;
+      const totalAuxilios = +(auxAlim + auxTransp + auxSaude).toFixed(2);
+
+      const liquido = +(brutoTributavel - goiasprev - prevcom - irrf + totalAuxilios).toFixed(2);
+      const horasMes = fcCfg.horas * 4.35;
+      const valorHora = +(liquido / horasMes).toFixed(2);
+
+      // Média real com 13º + 1/3 de férias (líquido aproximado sobre base tributável)
+      const liquidoDecimoTerceiro = Math.max(0, +(brutoTributavel - goiasprev - prevcom - irrf).toFixed(2));
+      const tercoFeriasBruto = +(brutoTributavel / 3).toFixed(2);
+      const tercoFeriasLiq = +(tercoFeriasBruto * (1 - DATA_CONFIG.irrfAliquota)).toFixed(2);
+      const mediaAnual = +(((liquido * 12) + liquidoDecimoTerceiro + tercoFeriasLiq) / 12).toFixed(2);
+
+      return {
+        tempoCfg,
+        vencimento,
+        quinquenio,
+        gifPct,
+        gif,
+        geace,
+        gd,
+        fcCfg,
+        fcValor,
+        brutoTributavel,
+        goiasprev,
+        prevcom,
+        irrf,
+        auxAlim,
+        auxTransp,
+        auxSaude,
+        totalAuxilios,
+        liquido,
+        valorHora,
+        mediaAnual
+      };
+    }
+
+    function renderSalary() {
+      const res = computePaycheck(currentState);
+      lastComputedLiquido = res.liquido;
+
+      const elLiq = document.getElementById(`out-liquido`);
+      const elBadge = document.getElementById(`out-jornada-badge`);
+      const elHora = document.getElementById(`out-valor-hora`);
+      const elMedia = document.getElementById(`out-media-anual`);
+      const elPrevReserva = document.getElementById(`out-prevcom-reserva`);
+      const tbody = document.getElementById(`paycheck-tbody`);
+
+      if (elLiq) elLiq.textContent = formatBRL(res.liquido);
+      if (elBadge) elBadge.textContent = res.fcCfg.tipo;
+      if (elHora) elHora.textContent = formatBRL(res.valorHora) + `/h`;
+      if (elMedia) elMedia.textContent = formatBRL(res.mediaAnual);
+      if (elPrevReserva) {
+        elPrevReserva.textContent = res.prevcom > 0
+          ? formatBRL(res.prevcom * 2) + `/mês`
+          : `R$ 0,00/mês`;
+      }
+
+      // Stacked bar proportions
+      const totalPos = res.brutoTributavel + res.totalAuxilios;
+      const totalDesc = res.goiasprev + res.prevcom + res.irrf;
+      const denom = totalPos + totalDesc;
+      const wBase = ((res.vencimento + res.quinquenio + res.gif) / denom) * 100;
+      const wExtras = ((res.geace + res.gd + res.fcValor) / denom) * 100;
+      const wAux = (res.totalAuxilios / denom) * 100;
+      const wDesc = (totalDesc / denom) * 100;
+
+      const b1 = document.getElementById(`bar-base`);
+      const b2 = document.getElementById(`bar-extras`);
+      const b3 = document.getElementById(`bar-aux`);
+      const b4 = document.getElementById(`bar-desc`);
+      if (b1) b1.style.width = `${wBase.toFixed(1)}%`;
+      if (b2) b2.style.width = `${wExtras.toFixed(1)}%`;
+      if (b3) b3.style.width = `${wAux.toFixed(1)}%`;
+      if (b4) b4.style.width = `${wDesc.toFixed(1)}%`;
+
+      if (tbody) {
+        const rows = [
+          { nome: `Vencimento Básico (${res.tempoCfg.padrao})`, regra: `Tabela Técnico TI`, val: res.vencimento, cls: `` },
+          { nome: `GEACE (Extra de TI)`, regra: `20% Auditor A-1 (exige ≥900 pts)`, val: res.geace, cls: `` },
+          { nome: `Gratificação de Desempenho (GD)`, regra: `10% Auditor A-1 (após 1º ano)`, val: res.gd, cls: `` },
+          { nome: `GIF (Titulação)`, regra: `${Math.round(res.gifPct * 100)}% s/ Vencimento Básico`, val: res.gif, cls: `` },
+          { nome: `Quinquênio (ATS)`, regra: `${Math.round(res.tempoCfg.quinquenioPct * 100)}% s/ Vencimento Básico`, val: res.quinquenio, cls: `` },
+          { nome: `Função / Comissão`, regra: res.fcCfg.label, val: res.fcValor, cls: `` },
+          { nome: `Subtotal Bruto Tributável`, regra: `Base para descontos`, val: res.brutoTributavel, cls: `row-subtotal` },
+          { nome: `(−) GOIASPREV`, regra: `14,25% até teto R$ 8.475,55`, val: -res.goiasprev, cls: ``, neg: true },
+          { nome: `(−) PREVCOM-BrC`, regra: res.prevcom > 0 ? `8,5% (+8,5% match Estado)` : `Não aderida (opt-out)`, val: -res.prevcom, cls: ``, neg: res.prevcom > 0 },
+          { nome: `(−) IRRF (Tabela 2026)`, regra: `27,5% − dedução R$ 908,73`, val: -res.irrf, cls: ``, neg: true },
+          { nome: `(+) Auxílio-Alimentação`, regra: `Isento (10% Auditor A-1)`, val: res.auxAlim, cls: ``, pos: true },
+          { nome: `(+) Auxílio-Transporte`, regra: currentState.regime === `hibrido` ? `Proporcional 3×2 (−R$ 593,11)` : `Integral presencial`, val: res.auxTransp, cls: ``, pos: true },
+          { nome: `(+) Auxílio-Saúde`, regra: `Isento (8% Auditor A-1)`, val: res.auxSaude, cls: ``, pos: true },
+          { nome: `LÍQUIDO ESTIMADO NO BOLSO`, regra: `Valor creditado no mês`, val: res.liquido, cls: `row-total` }
+        ];
+
+        tbody.innerHTML = rows.map(r => {
+          const valClass = r.neg ? `val-neg` : (r.pos ? `val-pos` : ``);
+          return `<tr class="${r.cls}">
+            <td>${r.nome}</td>
+            <td class="prose-muted">${r.regra}</td>
+            <td class="right num ${valClass}">${formatBRL(r.val)}</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      // Sync preset highlight
+      const presetIds = {
+        posse_pura: `preset-posse-pura`,
+        posse_geace: `preset-posse-geace`,
+        ano1_pos: `preset-ano1-pos`,
+        ano2_fc3: `preset-ano2-fc3`,
+        ano5_fc3: `preset-ano5-fc3`,
+        doc_30h: `preset-30h-doc`
+      };
+      Object.keys(presetIds).forEach(k => {
+        const btn = document.getElementById(presetIds[k]);
+        if (btn) btn.classList.toggle(`active`, currentState.activePreset === k);
+      });
+
+      renderBudgetAndCashflow();
+    }
+
+    function applySalaryInputsToDOM() {
+      const ids = [
+        [`sel-tempo`, currentState.tempo],
+        [`sel-gif`, currentState.gif],
+        [`sel-fc`, currentState.fc],
+        [`sel-avaliacao`, currentState.avaliacao],
+        [`sel-regime`, currentState.regime],
+        [`sel-prevcom`, currentState.prevcom]
+      ];
+      ids.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+
+    function onSalaryInputChange() {
+      const t = document.getElementById(`sel-tempo`);
+      const g = document.getElementById(`sel-gif`);
+      const f = document.getElementById(`sel-fc`);
+      const a = document.getElementById(`sel-avaliacao`);
+      const r = document.getElementById(`sel-regime`);
+      const p = document.getElementById(`sel-prevcom`);
+
+      if (t) currentState.tempo = t.value;
+      if (g) currentState.gif = g.value;
+      if (f) currentState.fc = f.value;
+      if (a) currentState.avaliacao = a.value;
+      if (r) currentState.regime = r.value;
+      if (p) currentState.prevcom = p.value;
+      currentState.activePreset = `custom`;
+
+      renderSalary();
+      persistState();
+    }
+
+    function applySalaryPreset(key) {
+      const presets = {
+        posse_pura: { tempo: `0`, gif: `0`, fc: `none`, avaliacao: `posse_sem_geace`, regime: `presencial`, prevcom: `nao` },
+        posse_geace: { tempo: `0`, gif: `0`, fc: `none`, avaliacao: `posse_geace`, regime: `presencial`, prevcom: `nao` },
+        ano1_pos: { tempo: `1`, gif: `0.07`, fc: `none`, avaliacao: `900_geace`, regime: `presencial`, prevcom: `nao` },
+        ano2_fc3: { tempo: `2`, gif: `0.07`, fc: `fc3`, avaliacao: `900_geace`, regime: `presencial`, prevcom: `nao` },
+        ano5_fc3: { tempo: `5`, gif: `0.10`, fc: `fc3`, avaliacao: `900_geace`, regime: `presencial`, prevcom: `nao` },
+        doc_30h: { tempo: `5`, gif: `0.15`, fc: `none`, avaliacao: `900_geace`, regime: `hibrido`, prevcom: `nao` }
+      };
+      const p = presets[key];
+      if (!p) return;
+      Object.assign(currentState, p);
+      currentState.activePreset = key;
+      applySalaryInputsToDOM();
+      renderSalary();
+      persistState();
+    }
+
+    function resetSalaryDefaults(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restaurar padrão`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restaurar padrão`;
+      }
+      applySalaryPreset(`ano2_fc3`);
+    }
+
+    function applyEvaluationInputsToDOM() {
+      const c = document.getElementById(`sel-adc-chefia`);
+      const a = document.getElementById(`sel-adc-auto`);
+      const m = document.getElementById(`rng-metas`);
+      const s = document.getElementById(`sel-assiduidade`);
+      if (c) c.value = currentState.adcChefia;
+      if (a) a.value = currentState.adcAuto;
+      if (m) m.value = String(currentState.metas);
+      if (s) s.value = currentState.assiduidade;
+
+      const chks = document.querySelectorAll(`.empenho-chk`);
+      chks.forEach((chk, idx) => {
+        chk.checked = currentState.empenhoIndices.includes(idx);
+      });
+    }
+
+    function updateEvaluation() {
+      const cEl = document.getElementById(`sel-adc-chefia`);
+      const aEl = document.getElementById(`sel-adc-auto`);
+      const mEl = document.getElementById(`rng-metas`);
+      const sEl = document.getElementById(`sel-assiduidade`);
+
+      const chefia = cEl ? Number(cEl.value) : 4;
+      const auto = aEl ? Number(aEl.value) : 4;
+      const metas = mEl ? Number(mEl.value) : 800;
+      const assid = sEl ? Number(sEl.value) : 150;
+
+      currentState.adcChefia = String(chefia);
+      currentState.adcAuto = String(auto);
+      currentState.metas = metas;
+      currentState.assiduidade = String(assid);
+
+      let empenhoRaw = 0;
+      const checkedIdx = [];
+      document.querySelectorAll(`.empenho-chk`).forEach((chk, idx) => {
+        if (chk.checked) {
+          empenhoRaw += Number(chk.value);
+          checkedIdx.push(idx);
+        }
+      });
+      currentState.empenhoIndices = checkedIdx;
+      const empenho = Math.min(50, empenhoRaw);
+
+      const notaAdc = +(((0.80 * chefia) + (0.20 * auto)) * 250).toFixed(1);
+      const notaAdr = Math.min(1000, metas + assid + empenho);
+      const notaFinal = +((0.40 * notaAdc) + (0.60 * notaAdr)).toFixed(1);
+
+      const lblMetas = document.getElementById(`lbl-metas`);
+      const elTotal = document.getElementById(`eval-total-score`);
+      const elAdc = document.getElementById(`eval-adc-val`);
+      const elAdr = document.getElementById(`eval-adr-val`);
+      const elEmp = document.getElementById(`eval-emp-val`);
+      const elDesc = document.getElementById(`eval-payout-desc`);
+      const elPill = document.getElementById(`eval-status-pill`);
+
+      if (lblMetas) lblMetas.textContent = String(metas);
+      if (elTotal) elTotal.textContent = notaFinal.toLocaleString(`pt-BR`, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ` pts`;
+      if (elAdc) elAdc.textContent = notaAdc.toLocaleString(`pt-BR`, { maximumFractionDigits: 1 });
+      if (elAdr) elAdr.textContent = String(notaAdr);
+      if (elEmp) elEmp.textContent = `${empenho} / 50`;
+
+      if (elPill && elDesc) {
+        elPill.className = `tag`;
+        if (notaFinal >= 900) {
+          elPill.classList.add(`tag-positive`);
+          elPill.textContent = `≥ 900 PTS · 100% GD + GEACE LIBERADOS`;
+          elDesc.textContent = `Faixa máxima (900–1.000): garante 100% da GD (R$ 1.482,78) e habilita a GEACE de TI (R$ 2.965,55).`;
+        } else if (notaFinal >= 800) {
+          elPill.textContent = `800–899 PTS · 85% GD (SEM GEACE)`;
+          elDesc.textContent = `Faixa intermediária: recebe 85% da GD (R$ 1.260,36), mas perde a GEACE de R$ 2.965,55 por ficar abaixo de 900 pontos.`;
+        } else if (notaFinal >= 700) {
+          elPill.classList.add(`tag-error`);
+          elPill.textContent = `700–799 PTS · 70% GD (SEM GEACE)`;
+          elDesc.textContent = `Faixa reduzida: recebe 70% da GD (R$ 1.037,95) e não habilita a GEACE de TI.`;
+        } else {
+          elPill.classList.add(`tag-error`);
+          elPill.textContent = `< 700 PTS · SEM GD E SEM GEACE`;
+          elDesc.textContent = `Abaixo do piso de 700 pontos: perda integral da Gratificação de Desempenho e da GEACE.`;
+        }
+      }
+
+      persistState();
+    }
+
+    function renderEvolutionChart() {
+      const canvas = document.getElementById(`evolution-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = [`Posse (Ano 0)`, `Ano 2 (Pós 7%)`, `Ano 3 (Pós 7%)`, `Ano 5 (Mest. + Quinquênio)`];
+      const monthlyData = {
+        tecFc3: [19008.24, 21057.02, 21248.50, 22402.63],
+        audPuro: [17085.02, 19377.25, 19616.60, 21059.26],
+        tecPuro: [14934.99, 17021.48, 17223.81, 18377.94],
+        audFc3: [21158.27, 23450.50, 23689.85, 25132.51]
+      };
+      const hourlyData = {
+        tecFc3: monthlyData.tecFc3.map(v => +(v / 174).toFixed(2)),
+        audPuro: monthlyData.audPuro.map(v => +(v / 130.5).toFixed(2)),
+        tecPuro: monthlyData.tecPuro.map(v => +(v / 130.5).toFixed(2)),
+        audFc3: monthlyData.audFc3.map(v => +(v / 174).toFixed(2))
+      };
+
+      const isHourly = currentState.chartMode === `hourly`;
+      const ds = isHourly ? hourlyData : monthlyData;
+
+      const btnM = document.getElementById(`btn-chart-monthly`);
+      const btnH = document.getElementById(`btn-chart-hourly`);
+      if (btnM) btnM.classList.toggle(`active`, !isHourly);
+      if (btnH) btnH.classList.toggle(`active`, isHourly);
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const cCtx = getCssToken(`--data-context`);
+      const gridColor = getCssToken(`--outline-variant`);
+      const textColor = getCssToken(`--on-surface-variant`);
+      const fontLabel = getCssToken(`--font-label`);
+
+      if (evolutionChartInstance) {
+        evolutionChartInstance.destroy();
+      }
+
+      evolutionChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Técnico TI + FC-3 (40h)`,
+              data: ds.tecFc3,
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              tension: 0.15
+            },
+            {
+              label: `Auditor TI Puro (30h)`,
+              data: ds.audPuro,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              tension: 0.15
+            },
+            {
+              label: `Técnico TI Puro (30h)`,
+              data: ds.tecPuro,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2,
+              pointRadius: 4,
+              borderDash: [4, 4],
+              tension: 0.15
+            },
+            {
+              label: `Auditor TI + FC-3 (40h)`,
+              data: ds.audFc3,
+              borderColor: cCtx,
+              backgroundColor: cCtx,
+              borderWidth: 2,
+              pointRadius: 4,
+              tension: 0.15
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: {
+                color: textColor,
+                font: { family: fontLabel, size: 12 },
+                usePointStyle: true,
+                padding: 16
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}: ${formatBRL(ctx.parsed.y)}${isHourly ? '/h' : '/mês'}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor, font: { family: fontLabel, size: 11 } }
+            },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                font: { family: fontLabel, size: 11 },
+                callback: function (value) {
+                  return isHourly ? `R$ ${value}` : `R$ ${(value / 1000).toFixed(0)}k`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setEvolutionChartMode(mode) {
+      currentState.chartMode = mode;
+      renderEvolutionChart();
+      persistState();
+    }
+
+    function applyBudgetInputsToDOM() {
+      const keys = [`moradia`, `alim`, `saude`, `transp`, `lazer`];
+      keys.forEach(k => {
+        const sld = document.getElementById(`sld-${k}`);
+        const num = document.getElementById(`num-${k}`);
+        const val = currentState.budget[k];
+        if (sld) sld.value = String(val);
+        if (num) num.value = String(val);
+      });
+    }
+
+    function syncBudgetFromSlider(key, val) {
+      const parsed = Math.max(0, Number(val) || 0);
+      currentState.budget[key] = parsed;
+      const num = document.getElementById(`num-${key}`);
+      if (num) num.value = String(parsed);
+      renderBudgetAndCashflow();
+      persistState();
+    }
+
+    function syncBudgetFromNumber(key, val) {
+      const parsed = Math.max(0, Number(val) || 0);
+      currentState.budget[key] = parsed;
+      const sld = document.getElementById(`sld-${key}`);
+      if (sld) sld.value = String(Math.min(Number(sld.max), parsed));
+      renderBudgetAndCashflow();
+      persistState();
+    }
+
+    function applyBudgetPreset(type) {
+      if (type === `confort`) {
+        currentState.budget = { moradia: 3650, alim: 2100, saude: 1150, transp: 1150, lazer: 1450 };
+      } else {
+        currentState.budget = { moradia: 4000, alim: 1200, saude: 1000, transp: 500, lazer: 500 };
+      }
+      applyBudgetInputsToDOM();
+      renderBudgetAndCashflow();
+      persistState();
+    }
+
+    function renderBudgetAndCashflow() {
+      const b = currentState.budget;
+      const totalDespesa = b.moradia + b.alim + b.saude + b.transp + b.lazer;
+      const sobra = +(lastComputedLiquido - totalDespesa).toFixed(2);
+      const pctSobra = lastComputedLiquido > 0 ? ((sobra / lastComputedLiquido) * 100) : 0;
+
+      const elDesp = document.getElementById(`out-despesa-total`);
+      const elSobra = document.getElementById(`out-sobra-mensal`);
+      const elPct = document.getElementById(`out-sobra-pct`);
+      const lbl5m = document.getElementById(`lbl-custo-5m`);
+
+      if (elDesp) elDesp.textContent = formatBRL(totalDespesa);
+      if (elSobra) {
+        elSobra.textContent = formatBRL(sobra);
+        elSobra.style.color = sobra >= 0 ? getCssToken(`--positive`) : getCssToken(`--error`);
+      }
+      if (elPct) {
+        elPct.textContent = sobra >= 0
+          ? `${pctSobra.toFixed(1).replace(`.`, `,`)}% do seu salário líquido atual livre para investimentos`
+          : `Déficit de ${formatBRL(Math.abs(sobra))} frente ao salário selecionado`;
+      }
+
+      const gasto5m = totalDespesa * 5;
+      if (lbl5m) lbl5m.textContent = formatBRL(gasto5m);
+
+      const cashTbody = document.getElementById(`cashflow-tbody`);
+      if (cashTbody) {
+        const scenarios = [
+          { nome: `Posse 01/08 (sem GEACE inicial)`, recebido: 67884.94 },
+          { nome: `Posse 01/08 (com GEACE +20% desde a posse)`, recebido: 79531.20 },
+          { nome: `Posse 15/08 (4,5 meses proporcionais)`, recebido: 60676.34 }
+        ];
+        cashTbody.innerHTML = scenarios.map(sc => {
+          const saldo = sc.recebido - gasto5m;
+          const cls = saldo >= 0 ? `val-pos` : `val-neg`;
+          return `<tr>
+            <td>${sc.nome}</td>
+            <td class="right num">${formatBRL(sc.recebido)}</td>
+            <td class="right num ${cls}">${formatBRL(saldo)}</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      const btnConf = document.getElementById(`btn-budget-confort`);
+      const btnEnx = document.getElementById(`btn-budget-enxuto`);
+      if (btnConf) btnConf.classList.toggle(`active`, totalDespesa === 9500 && b.moradia === 3650);
+      if (btnEnx) btnEnx.classList.toggle(`active`, totalDespesa === 7200 && b.moradia === 4000);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState(currentState);
+      } catch (e) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(el => el.classList.add(`visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => {
+        if (!el.classList.contains(`visible`)) obs.observe(el);
+      });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            currentState = {
+              ...APP_DEFAULTS,
+              ...saved,
+              budget: { ...APP_DEFAULTS.budget, ...(saved.budget || {}) }
+            };
+          }
+        } catch (e) {
+          // Fallback to defaults
+        }
+      }
+
+      applySalaryInputsToDOM();
+      applyEvaluationInputsToDOM();
+      applyBudgetInputsToDOM();
+
+      renderSalary();
+      updateEvaluation();
+      renderEvolutionChart();
+      setupScrollReveal();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
